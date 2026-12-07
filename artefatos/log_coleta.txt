@@ -1,0 +1,210 @@
+C:\Users\bezudo\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\_utils.py:467: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  device=storage.device,
+
+==============================================================================
+FICHA DE AMBIENTE
+==============================================================================
+onde                   máquina própria (confirme)
+cpu                    Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+nucleos_logicos        12
+ram                    15.9 GB
+l3                     
+simd                   SSE42 AVX F16C FMA3 AVX2
+sistema                Windows-11-10.0.26300-SP0
+python                 3.13.6
+nucleos_fisicos        6
+freq_mhz               2901 (máx. 2901)
+cpu_ocupada_pct        9.8
+torch                  2.15.0
+numpy                  2.5.5
+numba                  0.68.1
+onnx                   1.23.2
+onnxruntime            1.29.0
+psutil                 7.1.0
+threads_torch          2
+threads_interop_torch  1
+OMP_NUM_THREADS        2
+MKL_NUM_THREADS        2
+threads_torch_fixado   2
+threads_interop_fixado 1
+threads_ort            2
+afinidade_cpus         2,3
+motor_quantizado_torch onednn
+n_amostras             100
+rodadas_intercaladas   5
+
+==============================================================================
+ORCAMENTO DE QUALIDADE (registrado no M1, antes de otimizar)
+==============================================================================
+  queda <= 1.0 p.p. de macro-F1, limite superior do IC 95%, 4.000 chamados (b.verificacao())
+
+==============================================================================
+PREPARANDO A BANCADA (modelo do M1, lido de artefatos/modelo.pt)
+==============================================================================
+chamados gerados: 3200 (média de 1752 caracteres)
+featurização do conjunto: 4.0 s
+modelo: 23.61 M parâmetros (94 MB em fp32)
+pesos carregados de artefatos\modelo.pt (sem treino)
+
+==============================================================================
+CONSTRUINDO AS VARIANTES
+==============================================================================
+  fp32                      94.45 MB em disco  (construcao 0.0 s)
+  int8_torch                23.64 MB em disco  (construcao 0.3 s)
+  destilado_h512            10.50 MB em disco  (construcao 0.0 s)
+  destilado_h1024           25.20 MB em disco  (construcao 0.0 s)
+  onnx_fp32                 94.44 MB em disco  (construcao 0.4 s)
+  onnx_int8                 23.64 MB em disco  (construcao 1.2 s)
+  destilado_h512_onnx_int8     2.64 MB em disco  (construcao 0.2 s)
+  destilado_h1024_onnx_int8     6.31 MB em disco  (construcao 0.4 s)
+
+==============================================================================
+MEMORIA DO PROCESSO (um processo novo por variante)
+==============================================================================
+  fp32                   RSS antes   208.5 MB  depois   400.4 MB  (+ 191.9)  pico   400.4 MB
+  int8_torch             RSS antes   207.9 MB  depois   262.8 MB  (+  54.9)  pico   265.4 MB
+  destilado_h512         RSS antes   208.6 MB  depois   232.3 MB  (+  23.7)  pico   232.3 MB
+  destilado_h1024        RSS antes   208.2 MB  depois   261.4 MB  (+  53.1)  pico   261.4 MB
+  onnx_fp32              RSS antes   208.4 MB  depois   326.7 MB  (+ 118.3)  pico   367.8 MB
+  onnx_int8              RSS antes   208.5 MB  depois   255.6 MB  (+  47.1)  pico   265.0 MB
+  destilado_h512_onnx_int8 RSS antes   208.2 MB  depois   234.8 MB  (+  26.6)  pico   236.0 MB
+  destilado_h1024_onnx_int8 RSS antes   208.1 MB  depois   238.1 MB  (+  30.0)  pico   241.4 MB
+
+==============================================================================
+QUALIDADE NO CONJUNTO DE VERIFICACAO (4.000 chamados)
+==============================================================================
+  referencia fp32: macro-F1 = 0.9125
+
+int8_torch: queda de F1 -0.05 p.p. · IC 95% [-0.18, +0.08] · McNemar p=0.688 (2 só a referência acerta, 4 só a variante)
+  -> DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.08 p.p. (orçamento: 1.00).
+destilado_h512: queda de F1 +1.67 p.p. · IC 95% [+1.12, +2.24] · McNemar p=0.000 (93 só a referência acerta, 27 só a variante)
+  -> FORA do orçamento: com 95% de confiança, a queda de F1 passa de 1.12 p.p. (orçamento: 1.00).
+destilado_h1024: queda de F1 +0.45 p.p. · IC 95% [+0.09, +0.82] · McNemar p=0.018 (35 só a referência acerta, 17 só a variante)
+  -> DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.82 p.p. (orçamento: 1.00).
+onnx_fp32: queda de F1 +0.00 p.p. · IC 95% [+0.00, +0.00] · McNemar p=1.000 (0 só a referência acerta, 0 só a variante)
+  -> DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.00 p.p. (orçamento: 1.00).
+onnx_int8: queda de F1 +0.03 p.p. · IC 95% [-0.10, +0.15] · McNemar p=1.000 (4 só a referência acerta, 3 só a variante)
+  -> DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.15 p.p. (orçamento: 1.00).
+destilado_h512_onnx_int8: queda de F1 +1.62 p.p. · IC 95% [+1.09, +2.15] · McNemar p=0.000 (89 só a referência acerta, 25 só a variante)
+  -> FORA do orçamento: com 95% de confiança, a queda de F1 passa de 1.09 p.p. (orçamento: 1.00).
+destilado_h1024_onnx_int8: queda de F1 +0.37 p.p. · IC 95% [+0.01, +0.73] · McNemar p=0.049 (33 só a referência acerta, 18 só a variante)
+  -> DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.73 p.p. (orçamento: 1.00).
+
+==============================================================================
+EQUIVALENCIA DE FORMATO/MOTOR (atol=0.0001, rtol=0.001, logits)
+==============================================================================
+  onnx_fp32              vs fp32       allclose=True  dif.max=1.91e-06  alteradas=0
+  onnx_int8              vs fp32       allclose=False dif.max=1.90e-01  alteradas=8
+  destilado_h512_onnx_int8 vs destilado_h512 allclose=False dif.max=2.45e-01  alteradas=8
+  destilado_h1024_onnx_int8 vs destilado_h1024 allclose=False dif.max=1.96e-01  alteradas=7
+
+==============================================================================
+LATENCIA INTERCALADA (2 threads, n=100, 5 rodadas)
+==============================================================================
+
+-- servico fim a fim, chamados variados --
+baseline_M1 (preprocess_lento + modo treino) p50=   15.62 ms  p95=   18.66 ms  p99=   19.33 ms  CV= 14.8%  n=100
+fp32                               p50=    6.30 ms  p95=    7.18 ms  p99=    7.80 ms  CV=  8.8%  n=100
+int8_torch                         p50=    5.63 ms  p95=    6.25 ms  p99=    6.53 ms  CV=  8.6%  n=100
+destilado_h512                     p50=    2.63 ms  p95=    3.21 ms  p99=    3.35 ms  CV= 17.6%  n=100
+destilado_h1024                    p50=    3.28 ms  p95=    3.80 ms  p99=    3.93 ms  CV= 14.4%  n=100
+onnx_fp32                          p50=    7.07 ms  p95=    8.26 ms  p99=   19.63 ms  CV= 29.9%  n=100
+onnx_int8                          p50=    2.59 ms  p95=    3.33 ms  p99=    3.58 ms  CV= 15.8%  n=100
+destilado_h512_onnx_int8           p50=    1.50 ms  p95=    1.85 ms  p99=    1.97 ms  CV= 19.4%  n=100
+destilado_h1024_onnx_int8          p50=    1.63 ms  p95=    2.05 ms  p99=    2.17 ms  CV= 17.8%  n=100
+
+-- so o modelo, vetor de features pronto (chamado de exemplo) --
+fp32                               p50=    4.16 ms  p95=    4.94 ms  p99=    5.27 ms  CV=  7.8%  n=100
+int8_torch                         p50=    3.40 ms  p95=    3.72 ms  p99=    3.77 ms  CV=  4.4%  n=100
+destilado_h512                     p50=    0.39 ms  p95=    0.47 ms  p99=    0.50 ms  CV=  8.0%  n=100
+destilado_h1024                    p50=    1.16 ms  p95=    1.47 ms  p99=    1.76 ms  CV= 31.3%  n=100
+onnx_fp32                          p50=    4.37 ms  p95=    6.05 ms  p99=   14.33 ms  CV= 32.3%  n=100
+onnx_int8                          p50=    1.02 ms  p95=    1.36 ms  p99=    1.54 ms  CV= 13.4%  n=100
+destilado_h512_onnx_int8           p50=    0.11 ms  p95=    0.12 ms  p99=    0.12 ms  CV=  2.6%  n=100
+destilado_h1024_onnx_int8          p50=    0.19 ms  p95=    0.22 ms  p99=    0.30 ms  CV= 11.4%  n=100
+
+==============================================================================
+CONTRATO POR VARIANTE (p95 e throughput fim a fim; queda = limite sup. do IC)
+==============================================================================
+
+[fp32]
+dimensão                           medido              alvo  veredito
+-----------------------------------------------------------------------
+p95 fim a fim                     7.18 ms         ≤ 4.00 ms  VIOLA
+throughput (1 réplica)          159 req/s       ≥ 400 req/s  VIOLA
+artefato em disco                94.45 MB        ≤ 30.00 MB  VIOLA
+queda de macro-F1               0.00 p.p.       ≤ 1.00 p.p.  ATENDE
+custo mensal (3 réplicas)         US$ 210         ≤ US$ 150  VIOLA
+
+[int8_torch]
+dimensão                           medido              alvo  veredito
+-----------------------------------------------------------------------
+p95 fim a fim                     6.25 ms         ≤ 4.00 ms  VIOLA
+throughput (1 réplica)          178 req/s       ≥ 400 req/s  VIOLA
+artefato em disco                23.64 MB        ≤ 30.00 MB  ATENDE
+queda de macro-F1               0.08 p.p.       ≤ 1.00 p.p.  ATENDE
+custo mensal (3 réplicas)         US$ 210         ≤ US$ 150  VIOLA
+
+[destilado_h512]
+dimensão                           medido              alvo  veredito
+-----------------------------------------------------------------------
+p95 fim a fim                     3.21 ms         ≤ 4.00 ms  ATENDE
+throughput (1 réplica)          381 req/s       ≥ 400 req/s  VIOLA
+artefato em disco                10.50 MB        ≤ 30.00 MB  ATENDE
+queda de macro-F1               2.24 p.p.       ≤ 1.00 p.p.  VIOLA
+custo mensal (2 réplicas)         US$ 140         ≤ US$ 150  ATENDE
+
+[destilado_h1024]
+dimensão                           medido              alvo  veredito
+-----------------------------------------------------------------------
+p95 fim a fim                     3.80 ms         ≤ 4.00 ms  ATENDE
+throughput (1 réplica)          305 req/s       ≥ 400 req/s  VIOLA
+artefato em disco                25.20 MB        ≤ 30.00 MB  ATENDE
+queda de macro-F1               0.82 p.p.       ≤ 1.00 p.p.  ATENDE
+custo mensal (2 réplicas)         US$ 140         ≤ US$ 150  ATENDE
+
+[onnx_fp32]
+dimensão                           medido              alvo  veredito
+-----------------------------------------------------------------------
+p95 fim a fim                     8.26 ms         ≤ 4.00 ms  VIOLA
+throughput (1 réplica)          141 req/s       ≥ 400 req/s  VIOLA
+artefato em disco                94.44 MB        ≤ 30.00 MB  VIOLA
+queda de macro-F1               0.00 p.p.       ≤ 1.00 p.p.  ATENDE
+custo mensal (3 réplicas)         US$ 210         ≤ US$ 150  VIOLA
+
+[onnx_int8]
+dimensão                           medido              alvo  veredito
+-----------------------------------------------------------------------
+p95 fim a fim                     3.33 ms         ≤ 4.00 ms  ATENDE
+throughput (1 réplica)          386 req/s       ≥ 400 req/s  VIOLA
+artefato em disco                23.64 MB        ≤ 30.00 MB  ATENDE
+queda de macro-F1               0.15 p.p.       ≤ 1.00 p.p.  ATENDE
+custo mensal (2 réplicas)         US$ 140         ≤ US$ 150  ATENDE
+
+[destilado_h512_onnx_int8]
+dimensão                          medido              alvo  veredito
+----------------------------------------------------------------------
+p95 fim a fim                    1.85 ms         ≤ 4.00 ms  ATENDE
+throughput (1 réplica)         666 req/s       ≥ 400 req/s  ATENDE
+artefato em disco                2.64 MB        ≤ 30.00 MB  ATENDE
+queda de macro-F1              2.15 p.p.       ≤ 1.00 p.p.  VIOLA
+custo mensal (1 réplica)          US$ 70         ≤ US$ 150  ATENDE
+
+[destilado_h1024_onnx_int8]
+dimensão                          medido              alvo  veredito
+----------------------------------------------------------------------
+p95 fim a fim                    2.05 ms         ≤ 4.00 ms  ATENDE
+throughput (1 réplica)         615 req/s       ≥ 400 req/s  ATENDE
+artefato em disco                6.31 MB        ≤ 30.00 MB  ATENDE
+queda de macro-F1              0.73 p.p.       ≤ 1.00 p.p.  ATENDE
+custo mensal (1 réplica)          US$ 70         ≤ US$ 150  ATENDE
+
+==============================================================================
+HIPOTESE DA IA (registrada em hipotese_ia.md antes da coleta)
+==============================================================================
+  1_artefato_int8_mb             previsto 22-26 MB   medido 23.64  -> CONFIRMADA
+  2_ganho_modelo_int8_x          previsto >= 2,5x    medido 1.22  -> REFUTADA
+  3_ic_sup_queda_int8_pp         previsto < 0,5      medido 0.08  -> CONFIRMADA
+  4_ort_int8_vs_torch_int8_x     previsto >= 1,3x    medido 3.34  -> CONFIRMADA
+
+tempo total: 48 s

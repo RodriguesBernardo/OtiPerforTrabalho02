@@ -1,0 +1,594 @@
+{
+  "ficha_ambiente": {
+    "onde": "máquina própria (confirme)",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "nucleos_logicos": "12",
+    "ram": "15.9 GB",
+    "l3": "",
+    "simd": "SSE42 AVX F16C FMA3 AVX2",
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.6",
+    "nucleos_fisicos": "6",
+    "freq_mhz": "2901 (máx. 2901)",
+    "cpu_ocupada_pct": "9.8",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "psutil": "7.1.0",
+    "threads_torch": "2",
+    "threads_interop_torch": "1",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "threads_torch_fixado": "2",
+    "threads_interop_fixado": "1",
+    "threads_ort": "2",
+    "afinidade_cpus": "2,3",
+    "motor_quantizado_torch": "onednn",
+    "n_amostras": "100",
+    "rodadas_intercaladas": "5"
+  },
+  "orcamento": {
+    "queda_max_pp": 1.0,
+    "n_verificacao": 4000,
+    "confianca": 0.95,
+    "referencia": "fp32 original do M1"
+  },
+  "variantes": {
+    "fp32": {
+      "descricao": "Modelo original do M1 (referência), PyTorch fp32, eval + no_grad",
+      "arquivo": "fp32.pt",
+      "disco_mb": 94.446691,
+      "construcao_s": 0.0
+    },
+    "int8_torch": {
+      "descricao": "Quantização dinâmica int8 (torch.ao quantize_dynamic, nn.Linear, qint8 por tensor, motor oneDNN)",
+      "arquivo": "int8_torch.pt",
+      "disco_mb": 23.640887,
+      "construcao_s": 0.2645836000010604
+    },
+    "destilado_h512": {
+      "descricao": "Destilação: aluno 4096→512→512→512→4, T=4, α=0,7, 6 épocas, Adam lr 5e-4, cosseno, lote 64, dados de treino (2.400)",
+      "arquivo": "destilado_h512.pt",
+      "disco_mb": 10.503855,
+      "construcao_s": 9.809999028220773e-05
+    },
+    "destilado_h1024": {
+      "descricao": "Destilação: aluno 4096→1024→1024→1024→4, mesmos hiperparâmetros",
+      "arquivo": "destilado_h1024.pt",
+      "disco_mb": 25.198269,
+      "construcao_s": 5.800000508315861e-05
+    },
+    "onnx_fp32": {
+      "descricao": "fp32 exportado para ONNX (opset 17, eixo de lote dinâmico), ONNX Runtime CPU",
+      "arquivo": "fp32.onnx",
+      "disco_mb": 94.44471,
+      "construcao_s": 0.3733501999959117
+    },
+    "onnx_int8": {
+      "descricao": "ONNX fp32 + quantize_dynamic do ORT (pesos QInt8 por tensor, ativações uint8 dinâmicas)",
+      "arquivo": "int8.onnx",
+      "disco_mb": 23.639407,
+      "construcao_s": 1.2211529000051087
+    },
+    "destilado_h512_onnx_int8": {
+      "descricao": "Combinação: destilado h=512 → ONNX → quantize_dynamic do ORT (QInt8)",
+      "arquivo": "destilado_h512_int8.onnx",
+      "disco_mb": 2.635115,
+      "construcao_s": 0.19101959999534301
+    },
+    "destilado_h1024_onnx_int8": {
+      "descricao": "Combinação: destilado h=1024 → ONNX → quantize_dynamic do ORT (QInt8)",
+      "arquivo": "destilado_h1024_int8.onnx",
+      "disco_mb": 6.313323,
+      "construcao_s": 0.43115839999518357
+    }
+  },
+  "memoria": {
+    "fp32": {
+      "rss_antes_mb": 208.52736,
+      "rss_depois_mb": 400.433152,
+      "pico_mb": 400.433152,
+      "delta_mb": 191.90579200000002
+    },
+    "int8_torch": {
+      "rss_antes_mb": 207.855616,
+      "rss_depois_mb": 262.762496,
+      "pico_mb": 265.363456,
+      "delta_mb": 54.90688
+    },
+    "destilado_h512": {
+      "rss_antes_mb": 208.605184,
+      "rss_depois_mb": 232.255488,
+      "pico_mb": 232.255488,
+      "delta_mb": 23.650304000000006
+    },
+    "destilado_h1024": {
+      "rss_antes_mb": 208.244736,
+      "rss_depois_mb": 261.36576,
+      "pico_mb": 261.36576,
+      "delta_mb": 53.121024000000034
+    },
+    "onnx_fp32": {
+      "rss_antes_mb": 208.396288,
+      "rss_depois_mb": 326.688768,
+      "pico_mb": 367.816704,
+      "delta_mb": 118.29247999999998
+    },
+    "onnx_int8": {
+      "rss_antes_mb": 208.523264,
+      "rss_depois_mb": 255.598592,
+      "pico_mb": 265.0112,
+      "delta_mb": 47.075327999999985
+    },
+    "destilado_h512_onnx_int8": {
+      "rss_antes_mb": 208.236544,
+      "rss_depois_mb": 234.835968,
+      "pico_mb": 236.015616,
+      "delta_mb": 26.599424
+    },
+    "destilado_h1024_onnx_int8": {
+      "rss_antes_mb": 208.11776,
+      "rss_depois_mb": 238.149632,
+      "pico_mb": 241.389568,
+      "delta_mb": 30.031871999999993
+    }
+  },
+  "qualidade": {
+    "fp32": {
+      "f1": 0.9125490983355693,
+      "f1_por_classe": [
+        0.9168765743073047,
+        0.9041916167664671,
+        0.9263360616273472,
+        0.9027921406411582
+      ],
+      "alteradas": 0
+    },
+    "int8_torch": {
+      "f1": 0.9130630666067237,
+      "f1_por_classe": [
+        0.9178841309823678,
+        0.9043824701195219,
+        0.9258902791145333,
+        0.9040953862104717
+      ],
+      "alteradas": 8,
+      "conclusao": "DENTRO",
+      "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.08 p.p. (orçamento: 1.00).",
+      "queda_pp": -0.05139682711543525,
+      "ic_inf_pp": -0.17907976581601312,
+      "ic_sup_pp": 0.075422545961433,
+      "confianca": 0.95,
+      "mcnemar": {
+        "so_ref_acerta": 2,
+        "so_novo_acerta": 4,
+        "p_valor": 0.6875
+      }
+    },
+    "destilado_h512": {
+      "f1": 0.8958328834972806,
+      "f1_por_classe": [
+        0.9027777777777778,
+        0.8780487804878049,
+        0.9239709443099273,
+        0.8785340314136125
+      ],
+      "alteradas": 132,
+      "conclusao": "FORA",
+      "frase": "FORA do orçamento: com 95% de confiança, a queda de F1 passa de 1.12 p.p. (orçamento: 1.00).",
+      "queda_pp": 1.6716214838288668,
+      "ic_inf_pp": 1.1202076944195933,
+      "ic_sup_pp": 2.2359541158993887,
+      "confianca": 0.95,
+      "mcnemar": {
+        "so_ref_acerta": 93,
+        "so_novo_acerta": 27,
+        "p_valor": 1.1130505022660528e-09
+      }
+    },
+    "destilado_h1024": {
+      "f1": 0.9080785477982172,
+      "f1_por_classe": [
+        0.9150326797385621,
+        0.8912936546974914,
+        0.9268765133171912,
+        0.8991113434396236
+      ],
+      "alteradas": 62,
+      "conclusao": "DENTRO",
+      "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.82 p.p. (orçamento: 1.00).",
+      "queda_pp": 0.4470550537352125,
+      "ic_inf_pp": 0.08719901217458163,
+      "ic_sup_pp": 0.8219918062950667,
+      "confianca": 0.95,
+      "mcnemar": {
+        "so_ref_acerta": 35,
+        "so_novo_acerta": 17,
+        "p_valor": 0.017533235299084904
+      }
+    },
+    "onnx_fp32": {
+      "f1": 0.9125490983355693,
+      "f1_por_classe": [
+        0.9168765743073047,
+        0.9041916167664671,
+        0.9263360616273472,
+        0.9027921406411582
+      ],
+      "alteradas": 0,
+      "conclusao": "DENTRO",
+      "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.00 p.p. (orçamento: 1.00).",
+      "queda_pp": 0.0,
+      "ic_inf_pp": 0.0,
+      "ic_sup_pp": 0.0,
+      "confianca": 0.95,
+      "mcnemar": {
+        "so_ref_acerta": 0,
+        "so_novo_acerta": 0,
+        "p_valor": 1.0
+      }
+    },
+    "onnx_int8": {
+      "f1": 0.9122916783757918,
+      "f1_por_classe": [
+        0.9168765743073047,
+        0.9039323046291687,
+        0.9263360616273472,
+        0.9020217729393468
+      ],
+      "alteradas": 8,
+      "conclusao": "DENTRO",
+      "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.15 p.p. (orçamento: 1.00).",
+      "queda_pp": 0.02574199597774607,
+      "ic_inf_pp": -0.10191896987529647,
+      "ic_sup_pp": 0.15272994352724137,
+      "confianca": 0.95,
+      "mcnemar": {
+        "so_ref_acerta": 4,
+        "so_novo_acerta": 3,
+        "p_valor": 1.0
+      }
+    },
+    "destilado_h512_onnx_int8": {
+      "f1": 0.8963562282495783,
+      "f1_por_classe": [
+        0.9016881827209533,
+        0.8799202790234181,
+        0.9235237173281704,
+        0.880292733925771
+      ],
+      "alteradas": 126,
+      "conclusao": "FORA",
+      "frase": "FORA do orçamento: com 95% de confiança, a queda de F1 passa de 1.09 p.p. (orçamento: 1.00).",
+      "queda_pp": 1.6192870085991018,
+      "ic_inf_pp": 1.0929595271157788,
+      "ic_sup_pp": 2.1535518485086684,
+      "confianca": 0.95,
+      "mcnemar": {
+        "so_ref_acerta": 89,
+        "so_novo_acerta": 25,
+        "p_valor": 1.3151843662610907e-09
+      }
+    },
+    "destilado_h1024_onnx_int8": {
+      "f1": 0.9088216005693739,
+      "f1_por_classe": [
+        0.9161225514816675,
+        0.8922774225282833,
+        0.9277750848279205,
+        0.8991113434396236
+      ],
+      "alteradas": 61,
+      "conclusao": "DENTRO",
+      "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.73 p.p. (orçamento: 1.00).",
+      "queda_pp": 0.3727497766195409,
+      "ic_inf_pp": 0.013648255115029113,
+      "ic_sup_pp": 0.734396413368934,
+      "confianca": 0.95,
+      "mcnemar": {
+        "so_ref_acerta": 33,
+        "so_novo_acerta": 18,
+        "p_valor": 0.04887389231827033
+      }
+    }
+  },
+  "equivalencia": {
+    "onnx_fp32": {
+      "origem": "fp32",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "allclose": true,
+      "dif_max": 1.9073486328125e-06,
+      "dif_media": 1.4638385437137913e-07,
+      "alteradas_vs_origem": 0,
+      "alteradas_vs_fp32": 0
+    },
+    "onnx_int8": {
+      "origem": "fp32",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "allclose": false,
+      "dif_max": 0.18970847129821777,
+      "dif_media": 0.027114104479551315,
+      "alteradas_vs_origem": 8,
+      "alteradas_vs_fp32": 8
+    },
+    "destilado_h512_onnx_int8": {
+      "origem": "destilado_h512",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "allclose": false,
+      "dif_max": 0.24547672271728516,
+      "dif_media": 0.029174000024795532,
+      "alteradas_vs_origem": 8,
+      "alteradas_vs_fp32": 126
+    },
+    "destilado_h1024_onnx_int8": {
+      "origem": "destilado_h1024",
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "allclose": false,
+      "dif_max": 0.19603681564331055,
+      "dif_media": 0.027268392965197563,
+      "alteradas_vs_origem": 7,
+      "alteradas_vs_fp32": 61
+    }
+  },
+  "latencia_fim_a_fim": {
+    "baseline_M1 (preprocess_lento + modo treino)": {
+      "nome": "baseline_M1 (preprocess_lento + modo treino)",
+      "p50": 15.624100000422914,
+      "p95": 18.655244993715314,
+      "p99": 19.326282005058605,
+      "cv": 14.755614616740448,
+      "n": 100
+    },
+    "fp32": {
+      "nome": "fp32",
+      "p50": 6.301299996266607,
+      "p95": 7.180284988135099,
+      "p99": 7.795010003901554,
+      "cv": 8.80174373499301,
+      "n": 100
+    },
+    "int8_torch": {
+      "nome": "int8_torch",
+      "p50": 5.633050001051743,
+      "p95": 6.253014998219442,
+      "p99": 6.526356012618635,
+      "cv": 8.608175183169617,
+      "n": 100
+    },
+    "destilado_h512": {
+      "nome": "destilado_h512",
+      "p50": 2.6259000005666167,
+      "p95": 3.208324990555411,
+      "p99": 3.3495019900146876,
+      "cv": 17.618525137846046,
+      "n": 100
+    },
+    "destilado_h1024": {
+      "nome": "destilado_h1024",
+      "p50": 3.279700002167374,
+      "p95": 3.7996649887645617,
+      "p99": 3.9345469952968415,
+      "cv": 14.361206150005476,
+      "n": 100
+    },
+    "onnx_fp32": {
+      "nome": "onnx_fp32",
+      "p50": 7.068550010444596,
+      "p95": 8.257479996973416,
+      "p99": 19.6297019912163,
+      "cv": 29.920715670682696,
+      "n": 100
+    },
+    "onnx_int8": {
+      "nome": "onnx_int8",
+      "p50": 2.5880499961203896,
+      "p95": 3.3257799994316883,
+      "p99": 3.5779969960276516,
+      "cv": 15.779165117471535,
+      "n": 100
+    },
+    "destilado_h512_onnx_int8": {
+      "nome": "destilado_h512_onnx_int8",
+      "p50": 1.502200000686571,
+      "p95": 1.854999999341089,
+      "p99": 1.9663810069323522,
+      "cv": 19.445198593750117,
+      "n": 100
+    },
+    "destilado_h1024_onnx_int8": {
+      "nome": "destilado_h1024_onnx_int8",
+      "p50": 1.6270999985863455,
+      "p95": 2.0479249964409973,
+      "p99": 2.1699429911677726,
+      "cv": 17.808878827185033,
+      "n": 100
+    }
+  },
+  "latencia_so_modelo": {
+    "fp32": {
+      "nome": "fp32",
+      "p50": 4.1594499998609535,
+      "p95": 4.944769995199749,
+      "p99": 5.270039996539709,
+      "cv": 7.766235375095719,
+      "n": 100
+    },
+    "int8_torch": {
+      "nome": "int8_torch",
+      "p50": 3.396799998881761,
+      "p95": 3.720334990794072,
+      "p99": 3.773719009332128,
+      "cv": 4.420157297729382,
+      "n": 100
+    },
+    "destilado_h512": {
+      "nome": "destilado_h512",
+      "p50": 0.38645000313408673,
+      "p95": 0.4746650003653485,
+      "p99": 0.49919300232431857,
+      "cv": 8.046451717340823,
+      "n": 100
+    },
+    "destilado_h1024": {
+      "nome": "destilado_h1024",
+      "p50": 1.160299994808156,
+      "p95": 1.468959998601349,
+      "p99": 1.7550690007920071,
+      "cv": 31.259945414995492,
+      "n": 100
+    },
+    "onnx_fp32": {
+      "nome": "onnx_fp32",
+      "p50": 4.365150001831353,
+      "p95": 6.051790007040836,
+      "p99": 14.331940003903584,
+      "cv": 32.28662113082809,
+      "n": 100
+    },
+    "onnx_int8": {
+      "nome": "onnx_int8",
+      "p50": 1.0159000012208708,
+      "p95": 1.3598700010334142,
+      "p99": 1.5405080011987593,
+      "cv": 13.439281063331144,
+      "n": 100
+    },
+    "destilado_h512_onnx_int8": {
+      "nome": "destilado_h512_onnx_int8",
+      "p50": 0.11210000229766592,
+      "p95": 0.12030999932903796,
+      "p99": 0.12192599679110573,
+      "cv": 2.6205910143888835,
+      "n": 100
+    },
+    "destilado_h1024_onnx_int8": {
+      "nome": "destilado_h1024_onnx_int8",
+      "p50": 0.18689999706111848,
+      "p95": 0.21671500435331836,
+      "p99": 0.30442700255662214,
+      "cv": 11.38279834404186,
+      "n": 100
+    }
+  },
+  "contrato": {
+    "fp32": {
+      "p95_ms": 7.180284988135099,
+      "throughput_req_s": 158.69741173924106,
+      "artefato_mb": 94.446691,
+      "queda_ic_sup_pp": 0.0,
+      "replicas_pico": 3,
+      "custo_mensal_usd": 210.24000000000004,
+      "cumpre": false
+    },
+    "int8_torch": {
+      "p95_ms": 6.253014998219442,
+      "throughput_req_s": 177.52372157415445,
+      "artefato_mb": 23.640887,
+      "queda_ic_sup_pp": 0.075422545961433,
+      "replicas_pico": 3,
+      "custo_mensal_usd": 210.24000000000004,
+      "cumpre": false
+    },
+    "destilado_h512": {
+      "p95_ms": 3.208324990555411,
+      "throughput_req_s": 380.82181339130204,
+      "artefato_mb": 10.503855,
+      "queda_ic_sup_pp": 2.2359541158993887,
+      "replicas_pico": 2,
+      "custo_mensal_usd": 140.16,
+      "cumpre": false
+    },
+    "destilado_h1024": {
+      "p95_ms": 3.7996649887645617,
+      "throughput_req_s": 304.9059363170884,
+      "artefato_mb": 25.198269,
+      "queda_ic_sup_pp": 0.8219918062950667,
+      "replicas_pico": 2,
+      "custo_mensal_usd": 140.16,
+      "cumpre": false
+    },
+    "onnx_fp32": {
+      "p95_ms": 8.257479996973416,
+      "throughput_req_s": 141.47173020242977,
+      "artefato_mb": 94.44471,
+      "queda_ic_sup_pp": 0.0,
+      "replicas_pico": 3,
+      "custo_mensal_usd": 210.24000000000004,
+      "cumpre": false
+    },
+    "onnx_int8": {
+      "p95_ms": 3.3257799994316883,
+      "throughput_req_s": 386.3912990471775,
+      "artefato_mb": 23.639407,
+      "queda_ic_sup_pp": 0.15272994352724137,
+      "replicas_pico": 2,
+      "custo_mensal_usd": 140.16,
+      "cumpre": false
+    },
+    "destilado_h512_onnx_int8": {
+      "p95_ms": 1.854999999341089,
+      "throughput_req_s": 665.6903205584852,
+      "artefato_mb": 2.635115,
+      "queda_ic_sup_pp": 2.1535518485086684,
+      "replicas_pico": 1,
+      "custo_mensal_usd": 70.08,
+      "cumpre": false
+    },
+    "destilado_h1024_onnx_int8": {
+      "p95_ms": 2.0479249964409973,
+      "throughput_req_s": 614.590376048687,
+      "artefato_mb": 6.313323,
+      "queda_ic_sup_pp": 0.734396413368934,
+      "replicas_pico": 1,
+      "custo_mensal_usd": 70.08,
+      "cumpre": true
+    }
+  },
+  "contrato_alvos": {
+    "p95_ms": 4.0,
+    "throughput_req_s": 400,
+    "artefato_mb": 30.0,
+    "queda_max_f1_pp": 1.0,
+    "custo_mensal_usd": 150.0
+  },
+  "hipotese_ia": {
+    "1_artefato_int8_mb": {
+      "previsto": "22-26 MB",
+      "medido": 23.640887,
+      "confirma": true
+    },
+    "2_ganho_modelo_int8_x": {
+      "previsto": ">= 2,5x",
+      "medido": 1.224520136961334,
+      "confirma": false
+    },
+    "3_ic_sup_queda_int8_pp": {
+      "previsto": "< 0,5",
+      "medido": 0.075422545961433,
+      "confirma": true
+    },
+    "4_ort_int8_vs_torch_int8_x": {
+      "previsto": ">= 1,3x",
+      "medido": 3.34363617954485,
+      "confirma": true
+    }
+  },
+  "protocolo": {
+    "n": 100,
+    "rodadas": 5,
+    "aquecimento_por_rodada": 5,
+    "aquecimento_global": 20,
+    "threads": 2,
+    "cpus": "2,3",
+    "tolerancia": {
+      "atol": 0.0001,
+      "rtol": 0.001
+    }
+  }
+}

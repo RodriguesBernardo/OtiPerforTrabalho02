@@ -1,0 +1,10 @@
+artefatos/modelo.pt
+artefatos/modelo.pt.json
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+artefatos/modelos/fp32.pt
+artefatos/modelos/fp32.onnx
