@@ -8,3 +8,6 @@ venv/
 .ipynb_checkpoints/
 artefatos/modelos/fp32.pt
 artefatos/modelos/fp32.onnx
+
+# script local que preenche o .docx (não vai para o repositório)
+preenche_rel02.py
